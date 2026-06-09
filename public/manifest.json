@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "AI Fact Checker",
+  "version": "1.1.0",
+  "description": "AI-powered fact-checking extension with voice chat using Gemini AI",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "AI Fact Checker"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "storage",
+    "microphone"
+  ],
+  "host_permissions": [
+    "https://api.perplexity.ai/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://speech.googleapis.com/*",
+    "https://texttospeech.googleapis.com/*"
+  ],
+  "commands": {
+    "factcheck-selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F",
+        "mac": "Command+Shift+F"
+      },
+      "description": "Fact-check selected text"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.perplexity.ai https://generativelanguage.googleapis.com https://speech.googleapis.com https://texttospeech.googleapis.com"
+  },
+  "optional_permissions": [
+    "tabCapture"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["*.mp3", "*.wav"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
